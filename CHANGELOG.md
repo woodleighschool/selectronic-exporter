@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.9](https://github.com/woodleighschool/selectronic-exporter/compare/v0.1.8...v0.1.9) (2026-12-17)
+
+
+### Bug Fixes
+
+* **go:** update golang.org/x/net to v0.65.0 for GO-2026-7051 ([daef235](https://github.com/woodleighschool/selectronic-exporter/commit/daef23534101f6c2c2eda3f6acd16526964ccdfb))
+* **go:** update prometheus group ([#94](https://github.com/woodleighschool/selectronic-exporter/issues/94)) ([a85c887](https://github.com/woodleighschool/selectronic-exporter/commit/a85c887148f1e4e426403b74d096d09d26a5f8bc))
+* **metrics:** use the exporter-toolkit 0.21 bootstrap registry ([3d188b7](https://github.com/woodleighschool/selectronic-exporter/commit/3d188b7c7480e101f20b5b2bc445892057ea37a3))
+
 ## [0.1.8](https://github.com/woodleighschool/selectronic-exporter/compare/v0.1.7...v0.1.8) (2026-11-11)
 
 
