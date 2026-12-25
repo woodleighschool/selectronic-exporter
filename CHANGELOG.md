@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.10](https://github.com/woodleighschool/selectronic-exporter/compare/v0.1.9...v0.1.10) (2026-12-25)
+
+
+### Bug Fixes
+
+* **go:** update prometheus group ([#124](https://github.com/woodleighschool/selectronic-exporter/issues/124)) ([834fa27](https://github.com/woodleighschool/selectronic-exporter/commit/834fa272ffa575dcc23f351b770d6eebb4517622))
+
 ## [0.1.9](https://github.com/woodleighschool/selectronic-exporter/compare/v0.1.8...v0.1.9) (2026-12-17)
 
 
