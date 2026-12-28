@@ -6,11 +6,9 @@
 [![Container](https://img.shields.io/badge/container-ghcr.io-2496ED?logo=github&logoColor=white)](https://github.com/orgs/woodleighschool/packages/container/package/selectronic-exporter)
 [![License](https://img.shields.io/github/license/woodleighschool/selectronic-exporter)](https://github.com/woodleighschool/selectronic-exporter/blob/main/LICENSE)
 
-Prometheus multi-target exporter for Selectronic and Select.live Solarmon devices. `/metrics` serves exporter self-metrics; `/probe` reads one controller and device pair on demand.
+Prometheus multi-target exporter for Selectronic and Select.live Solarmon devices.
 
 ## 🚀 Usage
-
-A container is published with each [release](https://github.com/woodleighschool/selectronic-exporter/releases/latest):
 
 ```bash
 docker run --rm \
@@ -18,13 +16,15 @@ docker run --rm \
   ghcr.io/woodleighschool/selectronic-exporter:rolling
 ```
 
-Probe a controller:
+`/metrics` reports on the exporter. To scrape a device, pass the controller URL and `device_id` to `/probe`.
 
 ```bash
 curl 'http://127.0.0.1:9788/probe?target=http://192.0.2.10&module=default&device_id=ANONDEVICEID000000000000000000'
 ```
 
-A Prometheus scrape job looks like this:
+Missing parameters or an unknown `module` return HTTP 400. A failed device scrape returns HTTP 200 with `selectronic_scrape_success 0`.
+
+This Prometheus job uses the device ID as `instance`.
 
 ```yaml
 scrape_configs:
@@ -49,7 +49,7 @@ scrape_configs:
 
 ## ⚙️ Configuration
 
-The built-in `default` module uses `/cgi-bin/solarmonweb`, collects faults, and times out after five seconds. Start from [`config.example.yml`](config.example.yml) only when those settings or HTTP behaviour need to change.
+The `default` module uses `/cgi-bin/solarmonweb`, collects faults and times out after 5 seconds. For other settings, adapt [`config.example.yml`](config.example.yml).
 
 ```bash
 docker run --rm \
@@ -83,24 +83,8 @@ docker run --rm \
 
 ## 🧑‍💻 Development
 
-Run the current checkout directly:
+`mise run test` uses captured responses and local HTTP servers.
 
 ```bash
 go run ./cmd/selectronic_exporter --web.listen-address=:9788
 ```
-
-Repository checks:
-
-```bash
-mise run deps
-mise run build
-mise run test
-mise run lint
-mise run fmt-check
-```
-
-Tests use captured responses and local servers; no controller is required.
-
-## 📄 License
-
-Licensed under the [Apache License 2.0](LICENSE).
